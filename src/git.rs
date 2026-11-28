@@ -106,8 +106,14 @@ impl RepositoryOps for GitRepository {
 
         info!(
             "Rebasing \"{pr_title}\" {base} (remote {}) <- {head} (remote {})...",
-            self.get_remote_for_branch(base).name().unwrap(),
-            self.get_remote_for_branch(head).name().unwrap()
+            self.get_remote_for_branch(base)
+                .name()
+                .expect("Remote name should be valid UTF-8")
+                .expect("Remote should be named"),
+            self.get_remote_for_branch(head)
+                .name()
+                .expect("Remote name should be valid UTF-8")
+                .expect("Remote should be named")
         );
 
         let output = Command::new("git")

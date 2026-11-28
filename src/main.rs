@@ -92,7 +92,8 @@ fn group_branches_by_remote<'a>(
                 .entry(
                     repo.get_remote_for_branch(branch)
                         .name()
-                        .unwrap()
+                        .expect("Remote name should be valid UTF-8")
+                        .expect("Remote should be named")
                         .to_string(),
                 )
                 .or_default()
